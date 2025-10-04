@@ -3,11 +3,6 @@ import { io } from "socket.io-client";
 
 const SOCKET_SERVER_URL = process.env.REACT_APP_SOCKET_SERVER_URL || "http://localhost:3001";
 
-
-/**
- * @deprecated Use useWebSocket instead for the new unified websocket architecture
- * This hook is kept for backward compatibility but will be removed in future versions
- */
 const useSocket = (eventHandlers = {}) => {
   const socketRef = useRef();
 

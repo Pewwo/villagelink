@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { MdLogout, MdMenu } from 'react-icons/md';
 import { Link, useNavigate } from 'react-router-dom'
+import { FaBell } from 'react-icons/fa';
 import Avatar from '../common/Avatar';
 import logo from '../../assets/Logo.png';
 
@@ -84,7 +85,7 @@ export const NavbarSP = () => {
     }, []);
 
   return (
-    <nav className="fixed top-0 w-full lg:px-16 px-6 flex flex-wrap items-center lg:py-0 py-2 bg-amber-950 shadow-md z-50">
+    <nav className="sticky top-0 w-full lg:px-16 px-6 flex flex-wrap items-center lg:py-0 py-2 bg-amber-950 shadow-md z-50">
       <div className='w-full container mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 md:h-14 h-12'>
 
         <div className='flex-1 flex justify-between items-center'>
@@ -96,6 +97,9 @@ export const NavbarSP = () => {
 
          {/* Profile Icon with Dropdown */}
           <div className='hidden md:flex items-center gap-2 relative' ref={dropdownRef}>
+            <button className="text-white hover:text-gray-400 cursor-pointer mr-4 focus:outline-none" onClick={() => console.log('Notifications clicked')} title="Notifications">
+                <FaBell size={20} />
+            </button>
             <button onClick={toggleDropdown} className='flex items-center focus:outline-none'>
               {profilePic ? (
                 <Avatar
@@ -176,15 +180,15 @@ export const NavbarSP = () => {
         aria-label="Mobile menu"
       >
         <ul className="flex flex-col pt-3 pb-3 gap-3 text-lg font-semibold px-4">
-          <li><Link to="/spLayout" onClick={() => setIsMobileMenuOpen(false)} className="text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500" role="menuitem">Announcements</Link></li>
-          <li><Link to="/spLayout/requests" onClick={() => setIsMobileMenuOpen(false)} className="text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500" role="menuitem">Request and Complaints</Link></li>
-          <li><Link to="/spLayout/emergencyLogs" onClick={() => setIsMobileMenuOpen(false)} className="text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500" role="menuitem">Emergency Logs</Link></li>
-          <li><Link to="/spLayout/faqs" onClick={() => setIsMobileMenuOpen(false)} className="text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500" role="menuitem">FAQs</Link></li>
-          <li><Link to="/spLayout/feedback" onClick={() => setIsMobileMenuOpen(false)} className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Feedback Logs</Link></li>
-          <li><Link to="/spLayout/accountmanagement" onClick={() => setIsMobileMenuOpen(false)} className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Account Management</Link></li>
-          <li><Link to="/spLayout/visitorLogs" onClick={() => setIsMobileMenuOpen(false)} className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Visitor Logs</Link></li>
-          <li><Link to="/spLayout/officials" onClick={() => setIsMobileMenuOpen(false)} className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Officials Board</Link></li>
-           <li><Link to="/spLayout/profile" onClick={() => setIsMobileMenuOpen(false)} className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Profile</Link></li>
+          <li><Link to="/spLayout" className="text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500" role="menuitem">Announcements</Link></li>
+          <li><Link to="/spLayout/requests" className="text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500" role="menuitem">Request and Complaints</Link></li>
+          <li><Link to="/spLayout/emergencyLogs" className="text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500" role="menuitem">Emergency Logs</Link></li>
+          <li><Link to="/spLayout/faqs" className="text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500" role="menuitem">FAQs</Link></li>
+          <li><Link to="/spLayout/feedback" className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Feedback Logs</Link></li>
+          <li><Link to="/spLayout/accountmanagement" className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Account Management</Link></li>
+          <li><Link to="/spLayout/visitorLogs" className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Visitor Logs</Link></li>
+          <li><Link to="/spLayout/officials" className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Officials Board</Link></li>
+           <li><Link to="/spLayout/profile" className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Profile</Link></li>
           <li><button onClick={confirmLogout} className='text-amber-950 hover:text-amber-700 transition-colors rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500' role="menuitem">Log out</button></li>
           </ul>
       </div>

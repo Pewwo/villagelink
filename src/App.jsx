@@ -8,6 +8,9 @@ import SignUpPage from './assets/Modules/signUpPage'
 
 import ResLayout from './components/Layouts/ResLayout' //layouts
 import SpLayout from './components/Layouts/spLayout'
+import Pre_VPLayout from './components/Layouts/Pre_VPLayout'
+import Secu_RespoLayout from './components/Layouts/Secu_RespoLayout'
+import SecLayout from './components/Layouts/SecLayout'
 
 import AccountManagementPage from './components/Pages/Sharable/accountmanagementPage' //super admin / admin pages
 import AnnouncementPage from './components/Pages/Sharable/announcementPage'
@@ -75,6 +78,7 @@ function App() {
           <Route path="faqs" element={<FaqsPageRes />} />
           <Route path="feedback" element={<FeedbackPageRes />} />
         </Route>
+        
         <Route path="/spLayout" element={<SpLayout />}>
           <Route index element={<AnnouncementPage />} />
           <Route path="accountmanagement" element={<AccountManagementPage />} />
@@ -88,6 +92,43 @@ function App() {
           <Route path="officials" element={<OfficialsPage />} />
           <Route path="idScan" element={<IdScanPage />} />
         </Route>
+
+        <Route path="/Pre_VPLayout" element={<Pre_VPLayout />}>
+          <Route index element={<AnnouncementPageRes />} />
+          <Route path="accountmanagement" element={<AccountManagementPage />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="requests" element={<ReqAndCompPage />} />
+          <Route path="emergencyLogs" element={<EmergencyLogsPage />} />
+          <Route path="feedback" element={<FeedbackPage />} />
+          <Route path="feedBackDetails" element={<FeedBackDetailsPage />} />
+          <Route path="visitorLogs" element={<VisitorLogsPage />} />
+          <Route path="officials" element={<OfficialsPage />} />
+          <Route path="idScan" element={<IdScanPage />} />
+        </Route>
+
+        <Route path="/Secu_RespoLayout" element={<Secu_RespoLayout />}>
+          <Route index element={<AnnouncementPageRes />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="emergencyLogs" element={<EmergencyLogsPage />} />
+          <Route path="visitorLogs" element={<VisitorLogsPage />} />
+          <Route path="officials" element={<OfficialsPage />} />
+          <Route path="idScan" element={<IdScanPage />} />
+        </Route>
+
+        <Route path="/SecLayout" element={<SpLayout />}>
+          <Route index element={<AnnouncementPage />} />
+          <Route path="accountmanagement" element={<AccountManagementPage />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="requests" element={<ReqAndCompPage />} />
+          <Route path="emergencyLogs" element={<SosPageRes />} />
+          <Route path="faqs" element={<FaqsPage />} />
+          <Route path="feedback" element={<FeedbackPage />} />
+          <Route path="feedBackDetails" element={<FeedBackDetailsPage />} />
+          <Route path="visitorLogs" element={<VisitorLogsPage />} />
+          <Route path="officials" element={<OfficialsPage />} />
+          <Route path="idScan" element={<IdScanPage />} />
+        </Route>
+        
         <Route path="announcements" element={<Navigate to="/reslayout" replace />} />
       </Routes>
     </Router>

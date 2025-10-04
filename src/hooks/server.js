@@ -11,16 +11,16 @@ app.use(express.json());
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "*", // Allow all origins for demo; restrict in production
+    origin: "*", // Allow all origins 
   }
 });
 
-// MySQL connection config - adjust with your credentials
+// MySQL connection config 
 const dbConfig = {
   host: 'localhost',
   user: 'root',
-  password: '', // Add your MySQL password here
-  database: 'villagelink_db', // Correct database name as per your environment
+  password: '', 
+  database: 'villagelink_db', 
 };
 
 // Polling interval in milliseconds

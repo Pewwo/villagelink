@@ -87,7 +87,7 @@ const SimpleMap = ({ onLocationSelect, defaultCenter = [14.796981, 121.040977] }
     <div>
       <div
         ref={mapRef}
-        className="w-full h-80 border-2 border-amber-300 rounded-lg shadow-inner overflow-hidden"
+        className="w-full aspect-square lg:h-80 border-2 border-amber-300 rounded-lg shadow-inner overflow-hidden"
       />
       {isLoading && (
         <div className="mt-2 text-sm text-amber-600">Loading map...</div>

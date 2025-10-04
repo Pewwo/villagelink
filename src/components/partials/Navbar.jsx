@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Avatar from '../common/Avatar';
+import { FaBell } from 'react-icons/fa';
 import { MdLogout } from 'react-icons/md';
 import logo from '../../assets/Logo.png';
 
@@ -84,7 +85,7 @@ export const Navbar = () => {
   }, []);
 
   return (
-    <nav className="fixed top-0 w-full lg:px-16 px-6 flex flex-wrap items-center lg:py-0 py-2 bg-amber-950 shadow-md z-50">
+    <nav className="sticky top-0 w-full lg:px-16 px-6 flex flex-wrap items-center lg:py-0 py-2 bg-amber-950 shadow-md z-50">
       <div className='w-full container mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 md:h-14 h-12'>
 
         <div className='flex-1 flex justify-between items-center'>
@@ -96,6 +97,9 @@ export const Navbar = () => {
 
           {/* Profile Icon with Dropdown */}
           <div className='hidden md:flex items-center gap-2 relative' ref={dropdownRef}>
+            <button className="text-white hover:text-gray-400 cursor-pointer mr-4 focus:outline-none" onClick={() => console.log('Notifications clicked')} title="Notifications">
+                <FaBell size={20} />
+            </button>
             <button onClick={toggleDropdown} className='flex items-center focus:outline-none'>
               {profilePic ? (
                 <Avatar

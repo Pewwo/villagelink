@@ -23,6 +23,8 @@ const SignUpPage = () => {
   const [phoneNumberError, setPhoneNumberError] = useState('') // New state for phone number error
   const [locationError, setLocationError] = useState('')
   const [passwordError, setPasswordError] = useState('')
+  const [emailError, setEmailError] = useState('')
+  const [emailValid, setEmailValid] = useState(false)
 
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
@@ -62,6 +64,27 @@ const SignUpPage = () => {
     }
   }, [confirmPassword, password]);
 
+  React.useEffect(() => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const allowedDomains = ['gmail.com', 'outlook.com', 'yahoo.com', 'hotmail.com', 'aol.com', 'icloud.com', 'live.com'];
+    if (email.length === 0 || !email.includes('@')) {
+      setEmailError('');
+      setEmailValid(false);
+    } else {
+      const domain = email.split('@')[1];
+      if (!allowedDomains.includes(domain)) {
+        setEmailError('Email must be from a valid provider like Gmail, Outlook, Yahoo, etc.');
+        setEmailValid(false);
+      } else if (!emailRegex.test(email)) {
+        setEmailError('Please enter a valid email address.');
+        setEmailValid(false);
+      } else {
+        setEmailError('');
+        setEmailValid(true);
+      }
+    }
+  }, [email]);
+
   const validatePassword = () => {
     if (password !== confirmPassword) {
       setPasswordError('Passwords do not match')
@@ -78,6 +101,11 @@ const SignUpPage = () => {
     setIsLoading(true)
 
     if (!validatePassword()) {
+      setIsLoading(false)
+      return
+    }
+
+    if (!emailValid) {
       setIsLoading(false)
       return
     }
@@ -143,12 +171,12 @@ const SignUpPage = () => {
         <h2 className="mt-8 text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
           Create Your Account
         </h2>
-        <p className="mt-3 text-base sm:text-lg text-gray-600 font-medium">
+        <p className="mt-3 text-base p-2 sm:text-lg text-gray-600 font-medium">
           Join our community and start connecting with your neighbors
         </p>
       </div>
 
-      <div className="mt-10 flex justify-center mx-auto sm:mx-auto sm:w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl">
+      <div className="mt-10 flex justify-center mx-auto sm:mx-auto sm:w-full max-w-sm md:max-w-2xl lg:max-w-4xl xl:max-w-6xl">
         <button
             onClick={() => navigate('/')}
             className="absolute top-6 left-6 z-20 flex items-center space-x-2 px-3 py-2 bg-white/80 hover:bg-blue-500/30 rounded-md transition-colors duration-200 text-blue-600 font-semibold text-sm shadow-md"
@@ -157,241 +185,256 @@ const SignUpPage = () => {
             <ArrowLeft className="w-4 h-4" />
             <span>Back</span>
           </button>
-        <div className="bg-white py-12 px-10 shadow-2xl rounded-3xl border border-gray-200 backdrop-blur-sm bg-opacity-95 relative w-full max-w-3xl lg:max-w-2xl md:max-w-xl">
+        <div className="bg-white py-12 px-10 shadow-2xl rounded-3xl border border-gray-200 backdrop-blur-sm bg-opacity-95 relative w-full max-w-7xl lg:max-w-6xl md:max-w-4xl">
           
           <form className="space-y-8" onSubmit={handleSubmit}>
-            {/* Personal Information */}
-            <div>
-              <h3 className="text-lg font-medium text-gray-900 mb-4">Personal Information</h3>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="space-y-8">
+                {/* Personal Information */}
                 <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium text-gray-700">
-                    First Name <span className="text-red-400"> * </span>
-                  </label>
-                  <input
-                    id="firstName"
-                    type="text"
-                    required
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    className={inputClasses}
-                  />
+                  <h3 className="text-lg font-medium text-gray-900 mb-4">Personal Information</h3>
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                    <div>
+                      <label htmlFor="firstName" className="block text-sm font-medium text-gray-700">
+                        First Name <span className="text-red-400"> * </span>
+                      </label>
+                      <input
+                        id="firstName"
+                        type="text"
+                        required
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        className={inputClasses}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="middleName" className="block text-sm font-medium text-gray-700">
+                        Middle Name <span className="text-gray-400 text-xs"> (optional) </span>
+                      </label>
+                      <input
+                        id="middleName"
+                        type="text"
+                        value={middleName}
+                        onChange={(e) => setMiddleName(e.target.value)}
+                        className={inputClasses}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="lastName" className="block text-sm font-medium text-gray-700">
+                        Last Name <span className="text-red-400"> * </span>
+                      </label>
+                      <input
+                        id="lastName"
+                        type="text"
+                        required
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        className={inputClasses}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-6">
+                    <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+                      Email address <span className="text-red-400"> * </span>
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className={`${inputClasses} ${emailError ? 'ring-2 ring-red-500' : ''} ${emailValid ? 'ring-2 ring-green-500' : ''}`}
+                    />
+                    {emailError && <p className="mt-1 text-sm text-red-600">{emailError}</p>}
+                  </div>
+
+                  <div className="mt-6">
+                    <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700">
+                      Phone Number <span className="text-red-400"> * </span>
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">+63</span>
+                      <input
+                        id="phoneNumber"
+                        type="tel"
+                        required
+                        placeholder="9XX XXX XXXX"
+                        maxLength="10"
+                        value={phoneNumber ? phoneNumber.replace('+63', '') : ''}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/\D/g, ''); // Only allow digits
+                          const phoneNumberDigits = value.length <= 10 ? value : value.slice(0, 10);
+                          setPhoneNumber(phoneNumberDigits ? '+63' + phoneNumberDigits : '');
+                          if (phoneNumberDigits && phoneNumberDigits.length !== 10) {
+                            setPhoneNumberError('Phone number must be exactly 10 digits');
+                          } else {
+                            setPhoneNumberError('');
+                          }
+                        }}
+                        className={`${inputClasses} pl-12`}
+                      />
+                    </div>
+                    {phoneNumberError && <p className="mt-1 text-sm text-red-600">{phoneNumberError}</p>}
+                  </div>
                 </div>
 
+                {/* Address Information */}
                 <div>
-                  <label htmlFor="middleName" className="block text-sm font-medium text-gray-700">
-                    Middle Name <span className="text-gray-400 text-xs"> (optional) </span>
-                  </label>
-                  <input
-                    id="middleName"
-                    type="text"
-                    value={middleName}
-                    onChange={(e) => setMiddleName(e.target.value)}
-                    className={inputClasses}
-                  />
-                </div>
+                  <h3 className="text-lg font-medium text-gray-900 mb-4">Address Information</h3>
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                    <div>
+                      <label htmlFor="blk" className="block text-sm font-medium text-gray-700">
+                        Block <span className="text-red-400"> * </span>
+                      </label>
+                      <input
+                        id="blk"
+                        type="number"
+                        value={blk}
+                        onChange={(e) => setBlk(e.target.value)}
+                        className={inputClasses}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="lot" className="block text-sm font-medium text-gray-700">
+                        Lot <span className="text-red-400"> * </span>
+                      </label>
+                      <input
+                        id="lot"
+                        type="number"
+                        value={lot}
+                        onChange={(e) => setLot(e.target.value)}
+                        className={inputClasses}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="ph" className="block text-sm font-medium text-gray-700">
+                        Phase <span className="text-red-400"> * </span>
+                      </label>
+                      <input
+                        id="ph"
+                        type="number"
+                        value={ph}
+                        onChange={(e) => setPh(e.target.value)}
+                        className={inputClasses}
+                      />
+                    </div>
+                  </div>
 
-                <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium text-gray-700">
-                    Last Name <span className="text-red-400"> * </span>
-                  </label>
-                  <input
-                    id="lastName"
-                    type="text"
-                    required
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    className={inputClasses}
-                  />
+                  <div className="mt-3">
+                    <div>
+                      <label htmlFor="street" className="block text-sm font-medium text-gray-700">
+                        Street <span className="text-red-400"> * </span>
+                      </label>
+                      <input
+                        id="street"
+                        type="text"
+                        value={street}
+                        onChange={(e) => setStreet(e.target.value)}
+                        className={inputClasses}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="subdivision" className="block text-sm font-medium text-gray-700 mt-3">
+                        Subdivision 
+                      </label>
+                      <input
+                        id="subdivision"
+                        type="text"
+                        value="Residencia De Muzon"
+                        readOnly
+                        className={inputClasses + " bg-gray-200 cursor-not-allowed"}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="province" className="block text-sm font-medium text-gray-700 mt-3">
+                        Province
+                      </label>
+                      <input
+                        id="province"
+                        type="text"
+                        value="City of San Jose Del Monte Bulacan"
+                        readOnly
+                        className={inputClasses + " bg-gray-200 cursor-not-allowed"}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-6">
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                  Email address <span className="text-red-400"> * </span>
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={inputClasses}
-                />
-              </div>
+              <div className="space-y-8">
+                {/* Password Section */}
+                <div>
+                  <h3 className="text-lg font-medium text-gray-900 mb-4">Account Security</h3>
+                  <div className="space-y-4">
+                    <div className="relative">
+                      <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                        Password <span className="text-red-400"> * </span>
+                      </label>
+                      <input
+                        id="password"
+                        type={showPassword ? "text" : "password"}
+                        required
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className={`${inputClasses} ${passwordError ? 'ring-2 ring-red-500' : ''} ${passwordValid ? 'ring-2 ring-green-500' : ''}`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 top-9 text-gray-500 hover:text-gray-700"
+                      >
+                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                      {passwordError && <p className="mt-1 text-xs text-red-600">{passwordError}</p>}
+                    </div>
 
-              <div className="mt-6">
-                <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700">
-                  Phone Number <span className="text-red-400"> * </span>
-                </label>
-                <div className="flex items-center">
-                  <span className="mr-2">+63</span>
-                  <input
-                    id="phoneNumber"
-                    type="tel"
-                    required
-                    placeholder="9XX XXX XXXX"
-                    maxLength="10"
-                    value={phoneNumber ? phoneNumber.replace('+63', '') : ''}
-                    onChange={(e) => {
-                      const value = e.target.value.replace(/\D/g, ''); // Only allow digits
-                      const phoneNumberDigits = value.length <= 10 ? value : value.slice(0, 10);
-                      setPhoneNumber(phoneNumberDigits ? '+63' + phoneNumberDigits : '');
-                      if (phoneNumberDigits && phoneNumberDigits.length !== 10) {
-                        setPhoneNumberError('Phone number must be exactly 10 digits');
-                      } else {
-                        setPhoneNumberError('');
-                      }
-                    }}
-                    className={inputClasses}
-                  />
-                  {phoneNumberError && <p className="mt-1 text-sm text-red-600">{phoneNumberError}</p>}
+                    <div className="relative">
+                      <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
+                        Confirm Password <span className="text-red-400"> * </span>
+                      </label>
+                      <input
+                        id="confirmPassword"
+                        type={showConfirmPassword ? "text" : "password"}
+                        required
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        className={`${inputClasses} ${confirmPasswordValid === false ? 'ring-2 ring-red-500' : ''} ${confirmPasswordValid === true ? 'ring-2 ring-green-500' : ''}`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        className="absolute right-3 top-9 text-gray-500 hover:text-gray-700"
+                      >
+                        {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Location Section */}
+                <div>
+                  <h3 className="text-lg font-medium text-gray-900 mb-4">Location Information</h3>
+                  <div className='w-full'>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Select your location on the map
+                    </label>
+                    <div className="rounded-lg overflow-hidden border border-gray-300 shadow">
+                      <SimpleMap onLocationSelect={setCoordinates} />
+                    </div>
+                    {locationError && <p className="mt-1 text-sm text-red-600">{locationError}</p>}
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Address Information */}
-            <div>
-              <h3 className="text-lg font-medium text-gray-900 mb-4">Address Information</h3>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-                <div>
-                  <label htmlFor="blk" className="block text-sm font-medium text-gray-700">
-                    Block <span className="text-red-400"> * </span>
-                  </label>
-                  <input
-                    id="blk"
-                    type="number"
-                    value={blk}
-                    onChange={(e) => setBlk(e.target.value)}
-                    className={inputClasses}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="lot" className="block text-sm font-medium text-gray-700">
-                    Lot <span className="text-red-400"> * </span>
-                  </label>
-                  <input
-                    id="lot"
-                    type="number"
-                    value={lot}
-                    onChange={(e) => setLot(e.target.value)}
-                    className={inputClasses}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="ph" className="block text-sm font-medium text-gray-700">
-                    Phase <span className="text-red-400"> * </span>
-                  </label>
-                  <input
-                    id="ph"
-                    type="number"
-                    value={ph}
-                    onChange={(e) => setPh(e.target.value)}
-                    className={inputClasses}
-                  />
-                </div>
-              </div>
-
-              <div className="mt-3">
-                <div>
-                  <label htmlFor="street" className="block text-sm font-medium text-gray-700">
-                    Street <span className="text-red-400"> * </span>
-                  </label>
-                  <input
-                    id="street"
-                    type="text"
-                    value={street}
-                    onChange={(e) => setStreet(e.target.value)}
-                    className={inputClasses}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="subdivision" className="block text-sm font-medium text-gray-700 mt-3">
-                    Subdivision 
-                  </label>
-                  <input
-                    id="subdivision"
-                    type="text"
-                    value="Residencia De Muzon"
-                    readOnly
-                    className={inputClasses + " bg-gray-200 cursor-not-allowed"}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="province" className="block text-sm font-medium text-gray-700 mt-3">
-                    Province
-                  </label>
-                  <input
-                    id="province"
-                    type="text"
-                    value="City of San Jose Del Monte Bulacan"
-                    readOnly
-                    className={inputClasses + " bg-gray-200 cursor-not-allowed"}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Password */}
-            <div className="relative">
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-                Password <span className="text-red-400"> * </span>
-              </label>
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className={`${inputClasses} ${passwordError ? 'ring-2 ring-red-500' : ''} ${passwordValid ? 'ring-2 ring-green-500' : ''}`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-9 text-gray-500 hover:text-gray-700"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-              {passwordError && <p className="mt-1 text-xs text-red-600">{passwordError}</p>}
-            </div>
-
-            <div className="relative">
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
-                Confirm Password <span className="text-red-400"> * </span>
-              </label>
-              <input
-                id="confirmPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                required
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className={`${inputClasses} ${confirmPasswordValid === false ? 'ring-2 ring-red-500' : ''} ${confirmPasswordValid === true ? 'ring-2 ring-green-500' : ''}`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-9 text-gray-500 hover:text-gray-700"
-              >
-                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-
-            {/* Map */}
-            <div className='w-full'>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Select your location on the map
-              </label>
-              <div className="rounded-lg overflow-hidden border border-gray-300 shadow">
-                <SimpleMap onLocationSelect={setCoordinates} />
-              </div>
-              {locationError && <p className="mt-1 text-sm text-red-600">{locationError}</p>}
-            </div>
-
-            <div className="pt-4">
+            <div className="pt-4 flex justify-center">
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex items-center justify-center py-3 px-6 rounded-xl text-base font-semibold text-white bg-yellow-600 hover:bg-yellow-700 transform hover:scale-105 transition-all duration-200 disabled:opacity-60 disabled:transform-none shadow-lg hover:shadow-xl"
+                className="w-full max-w-md md:w-auto px-8 py-3 rounded-xl text-base font-semibold text-white bg-yellow-600 hover:bg-yellow-700 transform hover:scale-105 transition-all duration-200 disabled:opacity-60 disabled:transform-none shadow-lg hover:shadow-xl flex items-center justify-center"
               >
                 {isLoading ? <Loader2 className="animate-spin h-5 w-5 mr-2" /> : null}
                 {isLoading ? "Creating Account..." : "Create Account"}

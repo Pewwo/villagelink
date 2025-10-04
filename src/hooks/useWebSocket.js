@@ -3,10 +3,10 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { io } from 'socket.io-client';
 
 const SOCKET_SERVER_URL =
-  process.env.REACT_APP_SOCKET_SERVER_URL || 'http://localhost:3001';
+  process.env.REACT_APP_SOCKET_SERVER_URL || 'https://villagelink-socket.onrender.com';
 
 const API_BASE_URL =
-  process.env.REACT_APP_API_BASE_URL || 'http://localhost:3001';
+  process.env.REACT_APP_API_BASE_URL || 'https://villagelink.site/api';
 
 export function useWebSocket() {
   const [socket, setSocket] = useState(null);
@@ -52,7 +52,10 @@ export function useWebSocket() {
 
     const s = io(SOCKET_SERVER_URL, {
       autoConnect: true,
-      transports: ['websocket', 'polling']
+      transports: ['polling'],  // Force polling only to avoid WebSocket upgrade issues
+      reconnection: true,
+      reconnectionAttempts: 5,
+      reconnectionDelay: 1000
     });
     setSocket(s);
 
@@ -86,6 +89,11 @@ export function useWebSocket() {
     s.on('tableData', (data) => {
       console.log('Received table data:', data);
       setNewData({ table: 'initial', data });
+    });
+
+    // Diagnostic: log all events received
+    s.onAny((event, ...args) => {
+      console.log(`Received event: ${event}`, args);
     });
 
     return () => {

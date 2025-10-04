@@ -36,6 +36,8 @@ const ReqAndCompPage = () => {
   const [remarksError, setRemarksError] = useState('');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 10;
 
   // Initialize socket connection with event handlers
   const socket = useSocket(eventHandlers);
@@ -115,26 +117,31 @@ const ReqAndCompPage = () => {
 
   const handleFilterChange = (e) => {
     setFilterType(e.target.value);
+    setCurrentPage(1);
   };
 
   const handleStatusChange = (e) => {
     setFilterStatus(e.target.value);
+    setCurrentPage(1);
   };
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
+    setCurrentPage(1);
   };
 
   const filteredData = comreqData.filter((item) => {
     const matchesType = filterType === 'All' || item.type === filterType;
     const matchesStatus = filterStatus === 'All' || item.status === filterStatus;
-    const matchesSearch = searchTerm === '' || 
+    const matchesSearch = searchTerm === '' ||
       item.resident.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.address.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.complainText.toLowerCase().includes(searchTerm.toLowerCase());
-    
+
     return matchesType && matchesStatus && matchesSearch;
   });
+
+  const paginatedData = filteredData.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);
 
   const openModal = (item) => {
     console.log("Selected Item:", item); // Debugging log
@@ -589,7 +596,7 @@ const ReqAndCompPage = () => {
 
         {/* Mobile Card View */}
         <div className="md:hidden space-y-4">
-          {!loading && !error && filteredData.map((item) => (
+          {!loading && !error && paginatedData.map((item) => (
             <div key={item.id} className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden">
               <div className="p-5">
                 <div className="flex items-start justify-between mb-4">
@@ -665,7 +672,7 @@ const ReqAndCompPage = () => {
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
-                {filteredData.map((item) => (
+                {paginatedData.map((item) => (
                   <tr key={item.id} className="hover:bg-gray-50 transition-colors duration-200">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
@@ -715,6 +722,60 @@ const ReqAndCompPage = () => {
             </table>
           </div>
         </div>
+
+        {/* Pagination Controls */}
+        {!loading && !error && filteredData.length > rowsPerPage && (
+          <div className="bg-white rounded-xl shadow-sm p-4 mb-6">
+            <div className="flex items-center justify-between">
+              <div className="text-sm text-gray-700">
+                Showing {((currentPage - 1) * rowsPerPage) + 1} to {Math.min(currentPage * rowsPerPage, filteredData.length)} of {filteredData.length} entries
+              </div>
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                  className="px-3 py-1 text-sm bg-gray-200 text-gray-700 rounded hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Previous
+                </button>
+
+                {Array.from({ length: Math.ceil(filteredData.length / rowsPerPage) }, (_, i) => i + 1)
+                  .filter(page => {
+                    const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+                    if (totalPages <= 7) return true;
+                    if (page === 1 || page === totalPages) return true;
+                    if (Math.abs(page - currentPage) <= 1) return true;
+                    return false;
+                  })
+                  .map((page, index, arr) => (
+                    <React.Fragment key={page}>
+                      {index > 0 && arr[index - 1] !== page - 1 && (
+                        <span className="px-2 text-gray-500">...</span>
+                      )}
+                      <button
+                        onClick={() => setCurrentPage(page)}
+                        className={`px-3 py-1 text-sm rounded ${
+                          currentPage === page
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    </React.Fragment>
+                  ))}
+
+                <button
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, Math.ceil(filteredData.length / rowsPerPage)))}
+                  disabled={currentPage === Math.ceil(filteredData.length / rowsPerPage)}
+                  className="px-3 py-1 text-sm bg-gray-200 text-gray-700 rounded hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Modal */}
         {showModal && selectedItem && (

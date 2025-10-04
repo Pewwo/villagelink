@@ -50,6 +50,14 @@ function LogInPage() {
           navigate("/reslayout");
         } else if (data.user.role === "Admin") {
           navigate("/splayout");
+        } else if (data.user.role === "President") {
+          navigate("/Pre_VPLayout");
+        } else if (data.user.role === "Vice President") {
+          navigate("/Pre_VPLayout");
+        } else if (data.user.role === "Security") {
+          navigate("/Secu_RespoLayout");
+        } else if (data.user.role === "Secretary") {
+          navigate("/SecLayout");
         } else {
           setError("Invalid role, please contact support.");
         }

@@ -84,6 +84,7 @@ const OfficialBoardPage = () => {
   const saveModal = async () => {
     let missingFields = [];
     if (editName.trim() === '') missingFields.push('Name');
+    if (!editAvatar || (typeof editAvatar === 'string' && editAvatar.trim() === '')) missingFields.push('Avatar');
     const fullContact = '+63' + phoneNumber.trim();
     if (fullContact.trim() === '+63') missingFields.push('Contact');
 
@@ -216,7 +217,7 @@ const OfficialBoardPage = () => {
 
               {/* Name and Role */}
               <h3 className="text-xl font-bold text-gray-900 mb-1 group-hover:text-blue-950 transition-colors duration-300">
-                {name || '\u00A0' /* non-breaking space for empty name */}
+                {name || '--'}
               </h3>
               <p className="text-sm font-medium text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-4">
                 {role}
@@ -225,7 +226,7 @@ const OfficialBoardPage = () => {
               {/* Contact */}
               <p className="text-sm text-gray-600 mb-4 flex items-center gap-2">
                 <FaPhone className="text-blue-600" />
-                {contact || '\u00A0'}
+                {contact || '--'}
               </p>
 
               {/* Action Button */}

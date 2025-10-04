@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { io } from 'socket.io-client';
 
-const SOCKET_SERVER_URL = 'http://localhost:4000';
+const SOCKET_SERVER_URL = 'https://villagelink-socket.onrender.com';
 
 function App() {
   const [announcements, setAnnouncements] = useState([]);
@@ -26,7 +26,7 @@ function App() {
     };
   }, []);
 
-  // Example function to simulate fetching initial data
+  // simulate fetching initial data
   const fetchInitialAnnouncements = async () => {
     try {
       const response = await fetch('http://localhost/villagelink-backend/backend/api/announcements.php');
